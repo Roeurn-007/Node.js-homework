@@ -1,27 +1,26 @@
-import Product from '../models/product.model.js';
+import * as ProductRepository from '../repositories/product.repository.js';
 
 // Get all products
 export const getAllProducts = async () => {
-  return await Product.find();
+  return await ProductRepository.getAllProducts();
 };
 
 // Get product by ID
 export const getProductByID = async (id) => {
-  return await Product.findById(id);
+  return await ProductRepository.getProductByID(id);
 };
 
 // Create product
 export const createProduct = async (productData) => {
-  const product = new Product(productData);
-  return await product.save();
+  return await ProductRepository.createProduct(productData);
 };
 
 // Update product
 export const updateProduct = async (id, productData) => {
-  return await Product.findByIdAndUpdate(id, productData, { new: true });
+  return await ProductRepository.updateProduct(id, productData);
 };
 
 // Delete product
 export const deleteProduct = async (id) => {
-  return await Product.findByIdAndDelete(id);
+  return await ProductRepository.deleteProduct(id);
 };
